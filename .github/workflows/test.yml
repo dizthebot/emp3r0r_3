@@ -272,6 +272,8 @@ jobs:
         run: |
           export PATH="$PATH:/mingw32/bin"
           make -C coffloader dll dll32
+          make -C fs windows
+          make -C socks5 socks5_windows_amd64.o
           make -C Remote-OPs/src/Remote/get_priv
           make -C Remote-OPs/src/Remote/ProcessListHandles
           cd Kerbeus-BOF && bash make_all.sh
