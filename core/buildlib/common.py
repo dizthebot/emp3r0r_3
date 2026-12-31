@@ -2,6 +2,7 @@ from __future__ import annotations
 
 """Shared constants, logging, process execution, and version/magic-string helpers."""
 
+import hashlib
 import os
 import pathlib
 import re
@@ -10,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 # Remote payload tooling is downloaded once when the builder image is built
 # (see Dockerfile) and cached there. The build/install scripts copy it from

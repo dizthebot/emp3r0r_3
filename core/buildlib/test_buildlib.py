@@ -3,6 +3,7 @@ from __future__ import annotations
 """Unit tests for core/buildlib and drift checks against standalone install.py."""
 
 import importlib.util
+import os
 import pathlib
 import subprocess
 import sys
@@ -79,6 +80,19 @@ class BuildlibTests(unittest.TestCase):
     def test_submodules_importable(self) -> None:
         self.assertTrue(callable(toolchains.check_required_go))
         self.assertTrue(callable(packaging.package_operator_bundle))
+
+    def test_version_and_magic_string_helpers(self) -> None:
+        version = common.get_version(CORE_DIR)
+        self.assertRegex(version, r"^[A-Za-z0-9._:+/-]+-\d{10}$")
+        prev = os.environ.get("EMP3R0R_MAGIC_STRING")
+        try:
+            os.environ["EMP3R0R_MAGIC_STRING"] = "regression-magic"
+            self.assertEqual(common.resolve_magic_string(persist=False), "regression-magic")
+        finally:
+            if prev is None:
+                os.environ.pop("EMP3R0R_MAGIC_STRING", None)
+            else:
+                os.environ["EMP3R0R_MAGIC_STRING"] = prev
 
 
 if __name__ == "__main__":
